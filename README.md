@@ -41,7 +41,12 @@ As a modern web application designed for mobile-first accessibility in Banglades
 ## 📄 About & Credits
 * **Project Designation:** CrickNiro
 * **Creator:** Kairo
-* **License:** MIT License
-* **Copyright:** © 2026 CrickNiro. All rights reserved.
+* **License:** [PolyForm Noncommercial 1.0.0](LICENSE.md)
+* **Copyright:** © 2026 Raian Rashid Mayel (Kairo)
+
+### Usage Terms
+You're free to view, run, modify and share CrickNiro for **personal, educational, research or other noncommercial purposes**, as long as you keep the license and the `Required Notice` line with every copy.
+
+**Commercial use is not permitted** without prior written permission. That includes selling it, running it as a paid or ad-supported service, or building it into a commercial product. To ask about commercial licensing, open an issue or contact [@Kairo-2081](https://github.com/Kairo-2081).
 
 *Bringing the schoolyard pitch straight to your browser, one 15-second delivery at a time.*
