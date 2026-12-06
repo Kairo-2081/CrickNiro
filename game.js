@@ -1,8 +1,7 @@
 const BALLS_PER_OVER=6;
 const OVERS_PER_INNINGS=2;
-const playerName="Kairo";
 const BALLS= BALLS_PER_OVER * OVERS_PER_INNINGS;
-const WICKETS_PER_INNINGS=10;
+const WICKETS_PER_INNINGS=1;
 
 function randomPick()
 {
@@ -20,8 +19,8 @@ function playInnings()
     console.log("--- Innings start ---");
     while((state.balls<BALLS) && (state.wickets<WICKETS_PER_INNINGS))
     {
-        let bat=randomPick();
-        let bowl=randomPick();
+        const bat=randomPick();
+        const bowl=randomPick();
         state.balls++;
         if(isOut(bat,bowl))
         {
