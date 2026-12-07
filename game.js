@@ -8,10 +8,12 @@ function randomPick()
     return Math.floor(Math.random()*6)+1;
 }
 
-function isOut(bat, bowl)
-{
-    return (bat===bowl);
-}
+
+
+const isOut= (bat, bowl) => bat===bowl;
+
+
+
 
 function playInnings()
 {
@@ -36,5 +38,6 @@ function playInnings()
     console.log(`--- Final: ${state.runs}/${state.wickets} off ${state.balls} ${state.balls === 1 ? "ball" : "balls"} ---`);
     return state;
 }
+
 
 playInnings();
