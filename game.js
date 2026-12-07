@@ -1,43 +1,42 @@
-const BALLS_PER_OVER=6;
-const OVERS_PER_INNINGS=2;
-const BALLS= BALLS_PER_OVER * OVERS_PER_INNINGS;
-const WICKETS_PER_INNINGS=1;
 
-function randomPick()
+import {WICKETS_PER_INNINGS, randomPick, newInnings, playBall, isInningsOver } from "./rules.js";
+
+function playInnings(target)
 {
-    return Math.floor(Math.random()*6)+1;
-}
-
-
-
-const isOut= (bat, bowl) => bat===bowl;
-
-
-
-
-function playInnings()
-{
-    const state={runs:0, wickets:0, balls:0};
+    let state=newInnings();
     console.log("--- Innings start ---");
-    while((state.balls<BALLS) && (state.wickets<WICKETS_PER_INNINGS))
+    while(!isInningsOver(state,target))
     {
         const bat=randomPick();
-        const bowl=randomPick();
-        state.balls++;
-        if(isOut(bat,bowl))
+        const bowl= randomPick();
+        state= playBall(state, bat, bowl);
+        if(state.lastBall.out)
         {
-            state.wickets++;
             console.log(`Ball ${state.balls}: bat ${bat}, bowl ${bowl} -> OUT!`);
         }
         else
         {
-            state.runs+=bat;
             console.log(`Ball ${state.balls}: bat ${bat}, bowl ${bowl} -> ${bat} ${bat === 1 ? "run" : "runs"} (total ${state.runs})`);
-        }   
+        }
     }
     console.log(`--- Final: ${state.runs}/${state.wickets} off ${state.balls} ${state.balls === 1 ? "ball" : "balls"} ---`);
     return state;
 }
 
 
-playInnings();
+
+const a=playInnings();
+const target=a.runs+1;
+const b=playInnings(target);
+if(b.runs>a.runs)
+{
+    console.log(`B won by ${WICKETS_PER_INNINGS-b.wickets} ${WICKETS_PER_INNINGS-b.wickets===1?"wicket":"wickets"}`);
+}
+else if(b.runs===a.runs)
+{
+    console.log(`Match tied`);
+}
+else
+{
+    console.log(`A won by ${a.runs-b.runs} ${a.runs-b.runs===1?"run":"runs"}`);
+}
