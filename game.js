@@ -2,17 +2,28 @@
 import {WICKETS_PER_INNINGS, randomPick, newInnings, playBall, isInningsOver } from "./rules.js";
 import * as readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
+import {askPick} from "./input.js"
+
 
 const rl = readline.createInterface({ input, output });
 
-function playInnings(target)
+async function playInnings(rl, youBat, target)
 {
     let state=newInnings();
-    console.log("--- Innings start ---");
+    console.log(`----- ${youBat?"You are":"Computer is"} batting -----`);
     while(!isInningsOver(state,target))
     {
-        const bat=randomPick();
-        const bowl= randomPick();
+        let bat,bowl;
+        if(youBat)
+        {   
+            bat=await askPick(rl, "Your Shot (1-6): ");
+            bowl=randomPick();   
+        }
+        else
+        { 
+            bowl=await askPick(rl, "Your Ball(1-6): ");
+            bat=randomPick();
+        }
         state= playBall(state, bat, bowl);
         if(state.lastBall.out)
         {
@@ -28,22 +39,6 @@ function playInnings(target)
 }
 
 
-
-const a=playInnings();
-const target=a.runs+1;
-const b=playInnings(target);
-if(b.runs>a.runs)
-{
-    console.log(`B won by ${WICKETS_PER_INNINGS-b.wickets} ${WICKETS_PER_INNINGS-b.wickets===1?"wicket":"wickets"}`);
-}
-else if(b.runs===a.runs)
-{
-    console.log(`Match tied`);
-}
-else
-{
-    console.log(`A won by ${a.runs-b.runs} ${a.runs-b.runs===1?"run":"runs"}`);
-}
 
 async function toss(rl)
 {
@@ -91,5 +86,27 @@ async function toss(rl)
 }
 const youBatFirst= await toss(rl);
 console.log(youBatFirst?"You bat first":"Computer bats first");
+
+
+
+const first=await playInnings(rl,youBatFirst);
+const target=first.runs+1;
+const second=await playInnings(rl,!youBatFirst,target);
+const firstName= youBatFirst?"You":"Computer";
+const secondName=!youBatFirst?"You":"Computer";
+
+if(second.runs>first.runs)
+{
+    console.log(`${secondName} won by ${WICKETS_PER_INNINGS-second.wickets} ${WICKETS_PER_INNINGS-second.wickets===1?"wicket":"wickets"}`);
+}
+else if(second.runs===first.runs)
+{
+    console.log(`Match tied`);
+}
+else
+{
+    console.log(`${firstName} won by ${first.runs-second.runs} ${first.runs-second.runs===1?"run":"runs"}`);
+}
+
 rl.close();
 

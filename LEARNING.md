@@ -26,3 +26,22 @@
 
 ## Question
 - How does the program know whether an input is a string or something else?
+
+# Day 3 (2026-12-08)
+
+## Learned
+- `setTimeout(fn, ms)`: the first argument is a function (often an arrow function), the second is the delay. It returns a timer id, not a promise, so it doesn't work with `await`.
+- `setTimeout` means "as soon as you are free": all the other code runs first, then the timers. So `A`, `D`, `C`, `B`: A and D don't wait, C runs after them, and B waits the longest.
+- `sleep` returns a new promise; `resolve` is called by `setTimeout`. `setTimeout` can run things later, but we can't wait for it. Without promises we would need nested setTimeouts, which make code complex.
+- An async function runs until its first `await`. If nobody awaits it, the next line runs and the rest resumes later: without `await`, the countdown printed 5, Play!, 4, 3, 2, 1.
+- `Number("abc")` is `NaN`, and `NaN * 2` is still `NaN`. Input must be checked, not just converted.
+
+## Mistakes I made
+- `||` instead of `&&` in the toss check: "not h OR not t" is always true, so every answer was rejected.
+- Declared `call` inside the loop, so it disappeared after `break`. Variables needed after a loop go above it with `let`.
+- `import askPick from` instead of `import { askPick } from`. Without `{ }` it asks for a default export.
+- Closed `rl` right after the toss, before the match used it.
+- Wrapped `askPick` in another `while(true)`, but it already loops until the input is valid.
+
+## Question
+- How did people write asynchronous code before `async`/`await` existed (callbacks, then `.then()` chains), and what problems did each one have?
