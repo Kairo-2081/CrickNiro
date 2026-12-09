@@ -2,11 +2,13 @@
   "name": "crickniro",
   "type": "module",
   "version": "0.1.0",
-  "description": "**CrickNiro** is an innovative, browser-based digital adaptation of the beloved schoolyard hand-cricket pastime, meticulously tailored for the vibrant youth and university culture of Bangladesh. It resurrects the authentic, high-banter atmosphere of rooftop and alleyway matches by fusing local nostalgia with modern, high-performance web architecture.",
+  "description": "**Hand cricket in the browser",
   "main": "game.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "test": "vitest run",
+  "lint": "eslint .",
+  "format": "prettier --write ."  
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Kairo-2081/CrickNiro.git"
@@ -17,5 +19,13 @@
   "bugs": {
     "url": "https://github.com/Kairo-2081/CrickNiro/issues"
   },
-  "homepage": "https://github.com/Kairo-2081/CrickNiro#readme"
+  "homepage": "https://github.com/Kairo-2081/CrickNiro#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "vitest": "^5.1.2"
+  }
 }
