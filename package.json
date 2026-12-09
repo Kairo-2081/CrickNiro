@@ -5,10 +5,10 @@
   "description": "**Hand cricket in the browser",
   "main": "game.js",
   "scripts": {
-  "test": "vitest run",
-  "lint": "eslint .",
-  "format": "prettier --write ."  
-},
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Kairo-2081/CrickNiro.git"
