@@ -10,7 +10,7 @@ const rl = readline.createInterface({ input, output });
 async function playInnings(rl, youBat, target)
 {
     let state=newInnings();
-    console.log(`----- ${youBat?"You are":"Computer is"} batting${target!==undefined?`, target ${target}`:""}-----`);
+    console.log(`----- ${youBat?"You are":"Computer is"} batting${target!==undefined?`, target ${target}`:""} -----`);
     while(!isInningsOver(state,target))
     {
         let bat,bowl;
