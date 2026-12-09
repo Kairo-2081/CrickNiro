@@ -54,3 +54,37 @@
 ## Question
 
 - How did people write asynchronous code before `async`/`await` existed (callbacks, then `.then()` chains), and what problems did each one have?
+
+# Day 4 (2026-12-09)
+
+## Learned
+
+- `package.json` lists what the project needs and its scripts; `package-lock.json` pins the exact version of every package so everyone installs identical copies; `node_modules/` holds the installed packages and never gets committed. Anyone who clones the repo runs `npm install` to rebuild it.
+- Every `package.json` is its own world: its own packages, scripts and `node_modules`. Installing a package never adds a script.
+- A test calls a function with a known input and checks the result with `expect`. Vitest only finds files named `*.test.js`. A test with no `expect` always passes, so break the code once to prove the test can fail.
+- `toBe` checks it's the same value or the same object; `toEqual` checks the contents. Two `{ runs: 0 }` are different objects, so `toBe` fails on them.
+- Reading a failure: "expected -1 to be 5" means the code returned -1 and the test wanted 5. It points at the test line, not at the bug.
+- A good test changes only one thing between the "before" and "after" state, so you know what caused the result.
+- `test.each` runs one test body over a table of cases, so ten similar tests fit in a few lines.
+- `Promise.race([a, b])` gives the first promise to settle, but it doesn't stop the loser.
+- `AbortSignal.timeout(ms)` cancels a question for real. The error's `name` is `"AbortError"`, and its countdown starts when the signal is created, so make a new one for every question.
+- With tests in place, I can refactor and know in a second whether I broke anything.
+- `git pull` updates the branch I'm on from its own GitHub copy; `git pull origin <branch>` brings in another branch. Pull before starting work, not right before pushing.
+- Uncommitted changes don't belong to any branch: they follow me when I switch. A merge conflict only happens when both branches commit different changes to the same lines.
+- Prettier writes LF line endings and Windows uses CRLF, so files can show as modified with no visible change.
+
+## Mistakes I made
+
+- Template strings with quotes instead of backticks, again. `"${choice}"` prints `${choice}`. BACKTICKS.
+- `typeof x` compared to `Boolean`. `typeof` returns the string `"boolean"`.
+- A counts array with 6 slots for picks 1–6. Slot 6 didn't exist, so `undefined++` gave `NaN`. Indexes 1–6 need 7 slots.
+- Passed `newInnings()` into playBall instead of `start`, so the "doesn't change the state" test could never fail.
+- `Promise.race([a], [b])`: two arrays, so only the first counted. No error, just the wrong answer.
+- `err === "AbortError"` instead of `err.name === "AbortError"`, so every timeout crashed the game.
+- `150000` instead of `15000` (150 s, not 15), and forgot `return choice`, so the auto-pick never reached the game.
+- Ran Prettier over everything, including `LICENSE.md` and the Learning repo's markdown.
+- Committed in the Learning repo while it was behind GitHub.
+
+## Question
+
+- `askPick` waits for the keyboard. How do you write a unit test for code that needs a person to type something?
