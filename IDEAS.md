@@ -23,3 +23,19 @@ Things found while building or playtesting that aren't in the current day's plan
 - Needing a lot off few balls, it should go for big numbers; with plenty of balls left, it can afford smaller ones.
 
 **Plan:** Day 10's AI should look at runs needed and balls left. At minimum, it should never pick a number that can't win on the final ball, and it should prefer picks that at least reach the runs still needed.
+
+## Online play
+
+### The server must reject impossible scores
+
+**Found:** 9 December 2026, while writing tests for `isInningsOver`. It happily answers for states that can never happen in a real match:
+
+- `{ runs: 80, wickets: 0, balls: 12 }`: the most you can score off 12 balls is 72.
+- `{ runs: 3, wickets: 1, balls: 1 }`: a ball that takes a wicket scores no runs.
+- `{ runs: 5, wickets: 0, balls: 0 }`: you can't have runs before the first ball.
+
+**Why it's fine today:** every state is built by `newInnings()` and `playBall()`, and neither can produce these. `isInningsOver` only answers "is it over?"; checking whether a state is possible isn't its job. Validate at the edges, trust the inside.
+
+**Why it matters later:** once matches are played online, scores arrive over the network, and a cheater can send any numbers they like.
+
+**Plan:** when the server is built, it must not trust scores from the client. Either it replays every ball itself with `playBall`, or at minimum it rejects any state where runs exceed 6 × balls, a wicket ball scores runs, or balls exceed `BALLS_PER_INNINGS`.
