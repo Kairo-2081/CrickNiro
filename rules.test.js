@@ -107,7 +107,7 @@ describe("playBall", () => {
   });
   test("does not change the previous lastBall", () => {
     const first = playBall(newInnings(), 4, 2);
-    const second = playBall(first, 6, 5);
+    playBall(first, 6, 5);
     expect(first.lastBall).toEqual({ bat: 4, bowl: 2, out: false });
   });
   test("three balls in a row give the totals correctly", () => {
