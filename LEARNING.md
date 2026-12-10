@@ -88,3 +88,60 @@
 ## Question
 
 - `askPick` waits for the keyboard. How do you write a unit test for code that needs a person to type something?
+
+# Day 5 (2026-12-10)
+
+## Learned
+
+- Node runs a `.ts` file by deleting the types and running what's left. It never checks them. `tsc` checks the types and runs nothing. A file full of type errors still runs, so the types only help if I run `npm run typecheck`.
+- Types are lowercase: `number`, `string`, `boolean`. Capital `Number` is a wrapper object, and two wrapped 3s aren't equal.
+- Always type parameters. tsc works out return types itself, but writing one makes it check I return what I promised.
+- A `type` is the shape an object must have. tsc rejects a missing field (TS2741), a wrong type (TS2322), an extra field (TS2353) and a field the type doesn't have (TS2339). It stops at the first problem in an object, so test one mistake at a time.
+- `lastBall?: Ball` means it may be missing. `state.lastBall.out` crashes when it is; `state.lastBall?.out` gives `undefined`. tsc won't accept the first one (TS18048).
+- An async function hands back a promise straight away, so its return type is `Promise<number>`, not `number`. Forgetting `await` where a number is needed gives TS2322. Forgetting it on `sleep` gives no error at all, so I still have to run the code.
+- `number | undefined` still has to be passed; `target?: number` is what makes a parameter optional.
+- After `if (target === undefined) return`, tsc knows `target` is a number. That's narrowing.
+- Anything can be thrown, so a caught error is `unknown`. Check `err instanceof Error` before reading `err.message`.
+- Types check the kind of value, not its range. `2.5` is a number, so only `Number.isInteger` stops it being a pick.
+- Import with the `.ts` ending, and import types with `import type`, because Node deletes the type and opens exactly the file named. tsc accepted `"./rules.js"` (it quietly checks `rules.ts`), but Node crashed with `MODULE_NOT_FOUND`.
+- `node:readline` and `node:readline/promises` are different. Only the promises one works with `await rl.question(...)`.
+- Reading an error: `why.ts(1,7)` is line 1, column 7. Read the sentence; the code is only for searching. No need to memorize codes.
+- A TypeScript project needs `typescript`, `@types/node`, `typescript-eslint`, a filled-in `tsconfig.json` and a `typecheck` script. tsc searches upward for a tsconfig, so checking a single file inside the Learning folder needs `--ignoreConfig`.
+- `git --no-pager diff` prints the whole diff. A `:` at the bottom means I'm inside the pager, and `q` gets out.
+
+## Mistakes I made
+
+- Wrote `Number` instead of `number` everywhere. tsc let it through; lint caught it.
+- Typed new copies of my functions, but the "Try it" lines still called the old untyped ones, so nothing was tested.
+- Put two mistakes in one test line, so tsc only showed the first one.
+- Forgot `await` before `sleep` in the countdown: 3, 2, 1 printed at once, and tsc said nothing.
+- `parsePick` without `Number.isInteger`, so `"2.5"` was a valid pick.
+- Created an empty `tsconfig.json`, and forgot `import tseslint` in the ESLint config.
+- Installed typescript-eslint but not `typescript` and `@types/node` (TS2688).
+- `Add-Content` joined `.vscode/` onto the last line of `.gitignore`, giving `.env.vscode/`, so `.env` stopped being ignored. Use `Set-Content` with one value per line.
+- Staged a rename, then committed other files. The rename went into that commit with the old JS inside, and the typed `rules.ts` was left out.
+- Imported `Interface` from `node:readline` instead of `node:readline/promises` (6 errors from one line), and fixed it in `input.ts` but not `game.ts`.
+- Left `.js` endings on the imports in `game.ts`. Typecheck passed and the game crashed.
+- Ran `npm run typecheck` in the Learning folder, which has no such script.
+
+## Questions I asked
+
+- What do `node` and `tsc` each do with types? Node deletes them and runs; tsc checks them and runs nothing.
+- Will `double("4")` run if it takes a number? Yes: Node prints 8. Only tsc reports TS2345.
+- Why did `"seven" + 1` print `seven1`? `+` with a string joins text; `*` converts to numbers.
+- What does `(1,7)` mean in an error? Line 1, column 7.
+- Why import with `.ts`, and why `import type`? Node opens exactly the file named, and deletes type-only lines. A type imported without `type` is asked for at runtime and crashes.
+- What does `(): Innings => ({ runs: 0 })` mean? `: Innings` after `()` is the return type. The round brackets stop `{` being read as a function body.
+- Do I need to understand every tsconfig option? No. Copy a working one; know `strict`, `noEmit`, `allowImportingTsExtensions` and `verbatimModuleSyntax`, because their errors show up.
+- Why wasn't `tsconfig.json` in the project root? It didn't exist until I created it.
+- What does `...tseslint.configs.recommended` do? It's a list of 3 configs, spread in, after `js.configs.recommended` so it can switch off clashing JS rules.
+- How do I add the `typecheck` and `start` scripts? `npm pkg set "scripts.typecheck=tsc"` and `npm pkg set "scripts.start=node game.ts"`.
+- What are the `>>` prompts in PowerShell? PowerShell thinks the command isn't finished. Harmless.
+- Why `Promise<number>` and not `number` on an async function? The caller gets the promise straight away; the type describes the box.
+- What does "forgetting await silently gives a promise" mean? `bat` becomes `Promise { 3 }`, `bat === bowl` is always false, and `bat + 1` is `"[object Promise]1"`, with no error.
+- Do I need to memorize the error codes? No. Learn the sentence patterns: "implicitly has an 'any' type", "is not assignable to", "is missing in type", "does not exist on type", "is possibly 'undefined'".
+- How do `state.lastBall?.out` and `state.lastBall && state.lastBall.out` differ? Both are safe: `?.` gives `undefined`, and `&&` stops before reading `.out`.
+
+## Question
+
+- Node runs `.ts` files by deleting the types, but a browser can't. How will the React version of CrickNiro run TypeScript?
