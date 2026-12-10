@@ -1,0 +1,36 @@
+{
+  "name": "crickniro",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "**Hand cricket in the browser",
+  "main": "game.js",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc",
+    "start": "node game.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kairo-2081/CrickNiro.git"
+  },
+  "keywords": [],
+  "author": "Kairo",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "bugs": {
+    "url": "https://github.com/Kairo-2081/CrickNiro/issues"
+  },
+  "homepage": "https://github.com/Kairo-2081/CrickNiro#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
