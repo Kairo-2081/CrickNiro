@@ -24,6 +24,14 @@ Things found while building or playtesting that aren't in the current day's plan
 
 **Plan:** Day 10's AI should look at runs needed and balls left. At minimum, it should never pick a number that can't win on the final ball, and it should prefer picks that at least reach the runs still needed.
 
+### Exact-match outs make 5 and 6 the riskiest picks
+
+**Found:** 11 December 2026, while deciding the gesture rules in `DESIGN.md`.
+
+**Why:** a batter is out only when the number and the finger variation both match. 5 and 6 have one gesture each, so the bowler only has to guess the number; 1 to 4 have many variations, so an exact guess is much harder. A smart batter will mostly play 1 to 4 and hit 5 or 6 only when the chase needs it.
+
+**Plan:** when the rules learn about variations, the computer player has to weigh this too, both as batter and as bowler. Check it in playtests: if nobody ever picks 5 or 6, the balance needs work.
+
 ## Online play
 
 ### The server must reject impossible scores
