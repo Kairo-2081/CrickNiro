@@ -1,7 +1,8 @@
-import { randomPick } from "./rules.js";
+import type { Interface } from "node:readline/promises";
+import { randomPick } from "./rules.ts";
 
 const TIMER_MS = 15000;
-export async function askPick(rl, message) {
+export async function askPick(rl: Interface, message: string): Promise<number> {
   while (true) {
     try {
       const text = await rl.question(message, {
@@ -13,7 +14,7 @@ export async function askPick(rl, message) {
       }
       console.log("Pick a whole number from 1 to 6");
     } catch (err) {
-      if (err.name === "AbortError") {
+      if (err instanceof Error && err.name === "AbortError") {
         const choice = randomPick();
         console.log(`Time's up. Auto-picked ${choice}`);
         return choice;

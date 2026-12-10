@@ -4,14 +4,15 @@ import {
   newInnings,
   playBall,
   isInningsOver,
-} from "./rules.js";
+} from "./rules.ts";
 import * as readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { askPick } from "./input.js";
+import { askPick } from "./input.ts";
+import type { Interface } from "node:readline/promises";
 
 const rl = readline.createInterface({ input, output });
 
-async function playInnings(rl, youBat, target) {
+async function playInnings(rl: Interface, youBat: boolean, target?: number) {
   let state = newInnings();
   console.log(
     `----- ${youBat ? "You are" : "Computer is"} batting${target !== undefined ? `, target ${target}` : ""} -----`,
@@ -26,7 +27,7 @@ async function playInnings(rl, youBat, target) {
       bat = randomPick();
     }
     state = playBall(state, bat, bowl);
-    if (state.lastBall.out) {
+    if (state.lastBall?.out) {
       console.log(`Ball ${state.balls}: bat ${bat}, bowl ${bowl} -> OUT!`);
     } else {
       console.log(
@@ -40,7 +41,7 @@ async function playInnings(rl, youBat, target) {
   return state;
 }
 
-async function toss(rl) {
+async function toss(rl: Interface): Promise<boolean> {
   let call;
   while (true) {
     const ballToss = await rl.question("Heads or tails? (h/t): ");
