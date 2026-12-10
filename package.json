@@ -7,7 +7,9 @@
   "scripts": {
     "test": "vitest run",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "typecheck": "tsc",
+    "start": "node game.ts"
   },
   "repository": {
     "type": "git",
@@ -26,6 +28,7 @@
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   }
 }
