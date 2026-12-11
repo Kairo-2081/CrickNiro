@@ -85,7 +85,7 @@ From top to bottom, sized for a phone held in one hand:
 
 ## Launch scope
 
-Launch is planned for 26 December 2026.
+Launch is planned for 2 January 2027, day 28 of the roadmap.
 
 | At launch                                                   | After launch                                         |
 | ----------------------------------------------------------- | ---------------------------------------------------- |
